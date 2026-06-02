@@ -627,16 +627,18 @@ button { background: transparent; border: none; cursor: pointer; font: inherit; 
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(420px, 0.9fr) minmax(0, 1.4fr);
   gap: 72px;
   align-items: start;
   margin-bottom: 64px;
 }
 
 /* ---- 左：コピー（スティッキー） ---- */
-.problems-copy {
+.problems-copy,
+.check-copy {
   position: sticky;
   top: calc(var(--header-h) + 48px);
+  max-width: 680px;
   text-align: left;
   z-index: 2;
 }
@@ -656,11 +658,26 @@ button { background: transparent; border: none; cursor: pointer; font: inherit; 
   text-align: left;
 }
 
+.problems-copy .check-title,
+.check-title {
+  max-width: 620px;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.check-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
 .problems-copy .section-desc {
-  max-width: none;
+  max-width: 620px;
   margin: 0;
   text-align: left;
   line-height: 1.95;
+  font-size: 0.95rem;
 }
 
 /* ---- スクロール連動フェードイン（コピー） ---- */
@@ -1002,48 +1019,117 @@ button { background: transparent; border: none; cursor: pointer; font: inherit; 
   box-shadow: 0 0 8px rgba(0, 180, 216, 0.35);
 }
 
-.comparison-cta {
+/* ---- 比較セクション下：ミニマルCTA（余白・ライン型） ---- */
+.section-cta-minimal {
   position: relative;
   z-index: 2;
   margin-top: 56px;
-  padding-top: 48px;
-  text-align: center;
-  border-top: 1px solid rgba(0, 180, 216, 0.1);
+  padding: 56px 0 8px;
 }
 
-.comparison-cta-text {
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.9;
-  color: var(--text-sub);
-  margin-bottom: 24px;
+.section-cta-minimal::before {
+  content: '';
+  display: block;
+  width: 100%;
+  max-width: 1180px;
+  height: 1px;
+  margin: 0 auto 42px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 163, 196, 0.28) 18%,
+    rgba(0, 163, 196, 0.4) 50%,
+    rgba(0, 163, 196, 0.28) 82%,
+    transparent 100%
+  );
 }
 
-.comparison-cta .btn-primary {
-  min-width: 220px;
+.section-cta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  gap: 56px;
+  align-items: center;
 }
 
-.comparison-cta-link {
-  display: inline-block;
-  margin-top: 20px;
-  font-size: 0.85rem;
-  font-weight: 500;
+.section-cta-copy {
+  max-width: 760px;
+}
+
+.section-cta-minimal .section-cta-label {
+  margin: 0 0 16px;
+  font-family: var(--font-en);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
   color: var(--accent-cyan);
+}
+
+.section-cta-minimal .section-cta-title {
+  margin: 0 0 18px;
+  max-width: 720px;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  color: var(--text-main);
+}
+
+.section-cta-minimal .section-cta-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.section-cta-minimal .section-cta-text {
+  margin: 0;
+  max-width: 620px;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.95;
+  color: var(--text-sub);
+}
+
+.section-cta-minimal .section-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.section-cta-minimal .section-cta-actions .btn-primary {
+  min-width: 260px;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 180, 216, 0.22);
+}
+
+.section-cta-minimal .section-cta-actions .btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 180, 216, 0.3);
+}
+
+.section-cta-minimal .section-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
   text-decoration: none;
-  transition: color var(--duration-hover) var(--ease-out-smooth);
+  transition: color 0.25s ease;
 }
 
-.comparison-cta-link:hover {
-  color: var(--accent-blue);
+.section-cta-minimal .section-cta-link:hover {
+  color: var(--accent-cyan);
 }
 
-.comparison-cta-link span {
-  display: inline-block;
-  transition: transform var(--duration-hover) var(--ease-out-smooth);
+.section-cta-minimal .section-cta-link span {
+  transition: transform 0.3s ease;
 }
 
-.comparison-cta-link:hover span {
-  transform: translateX(4px);
+.section-cta-minimal .section-cta-link:hover span {
+  transform: translateX(6px);
 }
 
 /* スクロールリビール */
@@ -1051,7 +1137,7 @@ button { background: transparent; border: none; cursor: pointer; font: inherit; 
 .comparison-header .section-title,
 .comparison-header .section-desc,
 .comparison-table,
-.comparison-cta {
+.section-cta-minimal {
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -1062,13 +1148,13 @@ button { background: transparent; border: none; cursor: pointer; font: inherit; 
 .comparison-header .section-title { transition-delay: 0.08s; }
 .comparison-header .section-desc  { transition-delay: 0.16s; }
 .comparison-table                 { transition-delay: 0.28s; }
-.comparison-cta                   { transition-delay: 0.44s; }
+.section-cta-minimal              { transition-delay: 0.44s; }
 
 .comparison.is-reveal .comparison-header .section-label,
 .comparison.is-reveal .comparison-header .section-title,
 .comparison.is-reveal .comparison-header .section-desc,
 .comparison.is-reveal .comparison-table,
-.comparison.is-reveal .comparison-cta {
+.comparison.is-reveal .section-cta-minimal {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1131,9 +1217,20 @@ button { background: transparent; border: none; cursor: pointer; font: inherit; 
     margin-bottom: 56px;
   }
 
-  .problems-copy {
+  .problems-copy,
+  .check-copy {
     position: static;
+    max-width: 100%;
     text-align: center;
+  }
+
+  .check-title {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .check-title-line {
+    white-space: normal;
   }
 
   .problems-copy .section-title,
@@ -1205,43 +1302,70 @@ button { background: transparent; border: none; cursor: pointer; font: inherit; 
 
   .header-logo img { height: 38px; }
 
-  /* ---- ヒーロー（スマホ：画像を超薄く・文字優先） ---- */
+  /* ---- ヒーロー（スマホ：白オーバーレイ強化・文字色は維持） ---- */
   .hero {
     min-height: 100dvh;
     align-items: center;
   }
 
-  /* スマホ：画像を右半分ではなく全面に敷き、透明度を極薄に */
+  /*
+     建物写真の上に白グラデーションを重ね、見出し周辺を清潔に。
+     文字色は変更せず、背景側だけ調整。
+  */
   .hero::before {
     width: 100%;
     left: 0;
     right: 0;
-    opacity: 0.12;
+    opacity: 1;
+    border-radius: 0;
+    box-shadow: none;
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 48%, rgba(255, 255, 255, 0.55) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.88) 100%),
+      url('../assets/images/apartment.jpg');
+    background-size: cover, cover, cover;
+    background-position: center right, center, center right;
+    background-repeat: no-repeat;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  /* スマホ：溶け込みグラデーションも全幅に変更（上から下へ白フェード） */
+  /* 見出し左側の溶け込みをさらに補強 */
   .hero-overlay {
     width: 100%;
     left: 0;
     right: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.70) 0%,
-      rgba(255, 255, 255, 0.55) 40%,
-      rgba(255, 255, 255, 0.70) 100%
-    );
+    z-index: 2;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.65) 42%, transparent 72%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.78) 100%);
   }
 
-  /* スマホ：ドットグリッドは全面表示に戻す */
+  /* ドットは控えめに（文字まわりの重さを軽減） */
   .hero::after {
-    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 70%);
-    mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 70%);
+    z-index: 3;
+    -webkit-mask-image: linear-gradient(90deg, black 0%, black 55%, transparent 78%);
+    mask-image: linear-gradient(90deg, black 0%, black 55%, transparent 78%);
     background-size: 36px 36px;
-    opacity: 0.55;
+    opacity: 0.28;
   }
 
   .hero-content {
     padding: calc(var(--header-h) + 28px) 20px 72px;
+  }
+
+  .hero-eyebrow,
+  .hero-headline,
+  .hero-subheadline,
+  .hero-cta {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-aurora,
+  .hero .network-bg--hero,
+  .hero .signal-trails--hero {
+    opacity: 0.45;
   }
 
   .hero-eyebrow {
@@ -1293,8 +1417,25 @@ button { background: transparent; border: none; cursor: pointer; font: inherit; 
     margin-bottom: 48px;
   }
 
-  .problems-copy .section-title {
-    font-size: 1.35rem;
+  .problems-copy .section-title,
+  .problems-copy .check-title,
+  .check-title {
+    font-size: clamp(1.5rem, 8vw, 2.2rem);
+    line-height: 1.42;
+    letter-spacing: -0.04em;
+    max-width: 100%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .check-title-line {
+    white-space: normal;
+    display: block;
+  }
+
+  .problems-copy .section-desc {
+    max-width: 100%;
+    line-height: 1.9;
   }
 
   .problem-line {
@@ -1422,12 +1563,38 @@ button { background: transparent; border: none; cursor: pointer; font: inherit; 
     display: none;
   }
 
-  .comparison-cta {
+  .section-cta-minimal {
     margin-top: 40px;
-    padding-top: 36px;
+    padding: 40px 0 4px;
   }
 
-  .comparison-cta .btn-primary {
+  .section-cta-minimal::before {
+    margin-bottom: 32px;
+  }
+
+  .section-cta-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .section-cta-minimal .section-cta-title {
+    max-width: 100%;
+    line-height: 1.42;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .section-cta-minimal .section-cta-title span {
+    display: inline;
+    white-space: normal;
+  }
+
+  .section-cta-minimal .section-cta-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .section-cta-minimal .section-cta-actions .btn-primary {
     width: 100%;
     min-width: 0;
   }
